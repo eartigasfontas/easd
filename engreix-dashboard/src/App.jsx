@@ -5,6 +5,7 @@ import ComparativaGenetiques from './components/views/ComparativaGenetiques'
 import EvolucioTemporal from './components/views/EvolucioTemporal'
 import VistaGranja from './components/views/VistaGranja'
 import DetallEngreixades from './components/views/DetallEngreixades'
+import ImpacteCostConversio from './components/views/ImpacteCostConversio'
 import { useEngreixades } from './hooks/useEngreixades'
 import { useFilters } from './hooks/useFilters'
 
@@ -61,6 +62,7 @@ function Dashboard({ data, loading, error, lastUpdated }) {
           <Route path="/evolucio" element={<EvolucioTemporal productionData={productionData} allData={data} />} />
           <Route path="/granja" element={<VistaGranja filteredData={filteredData} filterOptions={filterOptions} />} />
           <Route path="/detall" element={<DetallEngreixades filteredData={filteredData} />} />
+          <Route path="/impacte-conversio" element={<ImpacteCostConversio productionData={productionData} />} />
         </Routes>
       </main>
     </div>

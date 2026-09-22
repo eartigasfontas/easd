@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { to: '/evolucio', label: 'Evolució Temporal', icon: '📈' },
   { to: '/granja', label: 'Vista per Granja', icon: '🐖' },
   { to: '/detall', label: 'Detall Engreixades', icon: '📋' },
+  { to: '/impacte-conversio', label: 'Impacte Cost Conversió', icon: '💶' },
 ]
 
 export default function Sidebar({ filterOptions, filters, toggleFilter, setGranja, resetFilters, lastUpdated }) {
