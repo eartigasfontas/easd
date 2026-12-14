@@ -15,3 +15,21 @@ body {
   min-height: 100vh;
   display: flex;
 }
+
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-report {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  @page {
+    margin: 15mm;
+    size: A4;
+  }
+}

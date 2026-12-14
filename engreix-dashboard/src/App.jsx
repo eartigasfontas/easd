@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Sidebar from './components/layout/Sidebar'
 import ResumGlobal from './components/views/ResumGlobal'
@@ -6,6 +7,7 @@ import EvolucioTemporal from './components/views/EvolucioTemporal'
 import VistaGranja from './components/views/VistaGranja'
 import DetallEngreixades from './components/views/DetallEngreixades'
 import ImpacteCostConversio from './components/views/ImpacteCostConversio'
+import PrintReport from './components/views/PrintReport'
 import { useEngreixades } from './hooks/useEngreixades'
 import { useFilters } from './hooks/useFilters'
 
@@ -36,9 +38,22 @@ function ErrorScreen({ message }) {
 
 function Dashboard({ data, loading, error, lastUpdated }) {
   const { filters, filterOptions, filteredData, productionData, toggleFilter, setGranja, resetFilters } = useFilters(data)
+  const [printing, setPrinting] = useState(false)
 
   if (loading && !data.length) return <LoadingScreen />
   if (error && !data.length) return <ErrorScreen message={error} />
+
+  if (printing) {
+    return (
+      <PrintReport
+        filteredData={filteredData}
+        productionData={productionData}
+        filters={filters}
+        filterOptions={filterOptions}
+        onClose={() => setPrinting(false)}
+      />
+    )
+  }
 
   return (
     <div className="flex flex-1 min-h-screen">
@@ -49,6 +64,7 @@ function Dashboard({ data, loading, error, lastUpdated }) {
         setGranja={setGranja}
         resetFilters={resetFilters}
         lastUpdated={lastUpdated}
+        onPrint={() => setPrinting(true)}
       />
       <main className="flex-1 overflow-y-auto bg-slate-950 min-h-screen">
         {loading && (
